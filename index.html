@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Public API Playground - Explore fun public APIs including Random Dog, Joke Generator, User Profiles and Posts.">
+    <title>Public API Playground</title>
+    <!-- Modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <h1>Public API Playground</h1>
+            <p>Explore random data generated from popular public APIs.</p>
+        </header>
+
+        <section class="grid-container" id="api-cards">
+            <!-- App 1: Dog Finder -->
+            <article class="card glass-effect" id="card-dog">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-paw"></i> Dog Finder</h2>
+                </div>
+                <div class="card-body">
+                    <div id="dog-loading" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Fetching doggo...</p>
+                    </div>
+                    <div id="dog-error" class="error-state hidden">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Failed to fetch dog. Please try again.</p>
+                    </div>
+                    <div id="dog-content" class="content-state">
+                        <div class="image-container">
+                            <img id="dog-image" src="" alt="A random dog">
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Breed:</span>
+                            <span id="dog-breed" class="value badge">Unknown</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary" id="btn-get-dog">
+                        <i class="fa-solid fa-shuffle"></i> Get Dog
+                    </button>
+                    <button class="btn btn-secondary" id="btn-copy-dog-url" title="Copy Image URL">
+                        <i class="fa-solid fa-copy"></i> Copy URL
+                    </button>
+                </div>
+            </article>
+
+            <!-- App 2: Joke Generator -->
+            <article class="card glass-effect" id="card-joke">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-face-laugh-squint"></i> Joke Generator</h2>
+                </div>
+                <div class="card-body">
+                    <div id="joke-loading" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Thinking of a joke...</p>
+                    </div>
+                    <div id="joke-error" class="error-state hidden">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Failed to fetch joke. Please try again.</p>
+                    </div>
+                    <div id="joke-content" class="content-state">
+                        <div class="joke-container">
+                            <p id="joke-setup" class="setup"></p>
+                            <p id="joke-punchline" class="punchline"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary" id="btn-get-joke">
+                        <i class="fa-solid fa-shuffle"></i> Get Joke
+                    </button>
+                    <!-- Extra requirement: Next Joke button, conceptually same as Get Joke but let's make it distinct -->
+                    <button class="btn btn-secondary" id="btn-next-joke">
+                        Next Joke <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </article>
+
+            <!-- App 3: Random User Profile -->
+            <article class="card glass-effect" id="card-user">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-id-card"></i> Random User</h2>
+                </div>
+                <div class="card-body">
+                    <div id="user-loading" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Finding someone...</p>
+                    </div>
+                    <div id="user-error" class="error-state hidden">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Failed to fetch user. Please try again.</p>
+                    </div>
+                    <div id="user-content" class="content-state">
+                        <div class="profile-header">
+                            <img id="user-image" src="" alt="User profile" class="avatar">
+                            <h3 id="user-name"></h3>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <i class="fa-regular fa-envelope"></i>
+                                <span id="user-email"></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa-solid fa-earth-americas"></i>
+                                <span id="user-country"></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa-solid fa-cake-candles"></i>
+                                <span>Age: <span id="user-age"></span></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span id="user-phone"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary" id="btn-get-user">
+                        <i class="fa-solid fa-shuffle"></i> Get User
+                    </button>
+                </div>
+            </article>
+
+            <!-- App 4: JSONPlaceholder (Posts) -->
+            <article class="card glass-effect" id="card-post">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-file-lines"></i> Random Post</h2>
+                </div>
+                <div class="card-body">
+                    <div id="post-loading" class="loading-state hidden">
+                        <div class="spinner"></div>
+                        <p>Loading post...</p>
+                    </div>
+                    <div id="post-error" class="error-state hidden">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <p>Failed to fetch post. Please try again.</p>
+                    </div>
+                    <div id="post-content" class="content-state">
+                        <div class="post-container">
+                            <h3 id="post-title" class="post-title"></h3>
+                            <p id="post-body" class="post-body"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn btn-primary" id="btn-get-post">
+                        <i class="fa-solid fa-shuffle"></i> Get Post
+                    </button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
